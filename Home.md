@@ -1,7 +1,7 @@
 Welcome to the log-compaction-optimiziation-lsm wiki!
 
 # Log Compaction Optimiziation
-### Optimizing Log Compaction Strategies in LSM-Tree EnginesThe Challenge.
+### Optimizing Log Compaction Strategies in [LSM-Tree Engines](https://github.com/Logic-HQ/log-compaction-optimiziation-lsm/wiki/LSM%E2%80%90Tree-Engine) The Challenge.
 This project avoids high-level APIs and focuses on custom scheduling, priority.
 
 Repository: [log Compaction Optimiziation LSM](https://github.com/Logic-HQ/log-compaction-optimiziation-lsm)
@@ -10,7 +10,7 @@ Repository: [log Compaction Optimiziation LSM](https://github.com/Logic-HQ/log-c
 ## System Architecture Blueprint
 
 
-To prove deep systems capability, the project shouldn't just wrap RocksDB; it should implement a custom, decoupled, pluggable scheduler via its worker thread pool, or serve as a standalone minimal LSM-Engine written in Rust or C++.
+To prove deep systems capability, the project shouldn't just wrap RocksDB; it should implement a custom, decoupled, pluggable scheduler via its worker thread pool, or serve as a standalone minimal [LSM-Engine](https://github.com/Logic-HQ/log-compaction-optimiziation-lsm/wiki/LSM%E2%80%90Tree-Engine) written in Rust or C++.
 
 ```
        [ Client Write Path ]              [ Active I/O Metrics Telemetry ]
@@ -42,7 +42,9 @@ To prove deep systems capability, the project shouldn't just wrap RocksDB; it sh
 
 ------------------------------
 
-## 🛠️ Core Engineering Challenges & Brainstorming Points## 1. Telemetry Capture: Dynamic I/O & Latency Feedback Loop
+## Core Engineering Challenges & Points
+
+## 1. Telemetry Capture: Dynamic I/O & Latency Feedback Loop
 
 A naive throttle uses a static rate-limiter (e.g., limit compaction to 50MB/s). A world-class engine self-throttles based on real-time query interference.
 
@@ -56,7 +58,7 @@ A naive throttle uses a static rate-limiter (e.g., limit compaction to 50MB/s). 
 
 Fixed compaction strategies force a trade-off: Size-Tiered Compaction Strategy (STCS) favors write-heavy workloads but kills space amplification; Leveled Compaction Strategy (LCS) minimizes read amplification but incurs brutal write amplification.
 
-* 
+ 
 * The Mechanism: Create a compile-time abstraction layer (CompactionStrategy trait or virtual interface) allowing runtime swapping.
 * The Optimization: Build a Workload-Adaptive Hybrid Strategy. If the scheduler detects a sudden burst of point/range lookups (high read amplification), it dynamically prioritizes Leveled compaction for lower levels. If it detects high-frequency sequential ingestion, it shifts to Size-Tiered grouping to stop the write path from stalling.
 
