@@ -1,1 +1,1 @@
- [Home]() &emsp &emsp &emsp [Repository](https://github.com/Logic-HQ/log-compaction-optimiziation-lsm)
+[Logic HQ](https://logic-hq.github.io/) &emsp; &emsp; &emsp; &emsp; [Home](https://github.com/Logic-HQ/log-compaction-optimiziation-lsm/wiki) &emsp; &emsp; &emsp; &emsp; [Repository](https://github.com/Logic-HQ/log-compaction-optimiziation-lsm)
